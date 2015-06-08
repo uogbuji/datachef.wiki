@@ -6,26 +6,6 @@ You need Github & PyPI update access.
 
 Actually at present, until pandoc supports Python 3, generate an RST README by hand and then paste it into setup.py, as discussed below.
 
-You also need to have set up `index-servers` in [`~/.pypirc`](https://docs.python.org/2/distutils/packageindex.html#pypirc) akin to:
-
-    # Tells distutils what package indexes you can push to
-    [distutils] 
-    index-servers =
-        pypi
-        pypitest
-
-    # authentication details for live PyPI
-    [pypi]
-    repository: https://pypi.python.org/pypi
-    username: {{your_username}}
-    password: {{your_password}}
-
-    # authentication details for test PyPI
-    [pypitest]
-    repository: https://testpypi.python.org/pypi
-    username: {{your_username}}
-    password: {{your_password}}
-
 ## Release
 
     #Update README.md
@@ -49,3 +29,28 @@ Now check the [updated package page](https://testpypi.python.org/pypi/datachef).
     #Hmm how about git push --tags origin master ?
     #Bump version for next release
     vi lib/version.py
+
+Note: if you make a mistake tagging you can undo it using:
+
+    git tag -d $RELEASETAG
+    git push origin ":refs/tags/$RELEASETAG"
+
+Assumes you've set up `index-servers` in [`~/.pypirc`](https://docs.python.org/2/distutils/packageindex.html#pypirc) akin to:
+
+    # Tells distutils what package indexes you can push to
+    [distutils] 
+    index-servers =
+        pypi
+        pypitest
+
+    # authentication details for live PyPI
+    [pypi]
+    repository: https://pypi.python.org/pypi
+    username: {{your_username}}
+    password: {{your_password}}
+
+    # authentication details for test PyPI
+    [pypitest]
+    repository: https://testpypi.python.org/pypi
+    username: {{your_username}}
+    password: {{your_password}}
